@@ -36,7 +36,12 @@
         "ACCESS_BACKGROUND_LOCATION",
         "CAMERA",
         "VIBRATE"
-      ]
+      ],
+      "config": {
+        "googleMaps": {
+          "apiKey": "YOUR_GOOGLE_MAPS_API_KEY"
+        }
+      }
     },
     "web": {
       "favicon": "./assets/favicon.png"
@@ -45,13 +50,7 @@
       "expo-router",
       "expo-location",
       "expo-notifications",
-      "expo-sensors",
-      [
-        "@rnmapbox/maps",
-        {
-          "RNMapboxMapsDownloadToken": "YOUR_MAPBOX_DOWNLOAD_TOKEN"
-        }
-      ]
+      "expo-sensors"
     ],
     "scheme": "waypoints",
     "extra": {
