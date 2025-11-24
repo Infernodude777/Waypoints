@@ -1,14 +1,15 @@
-// Mapbox Directions API (free tier: 100,000 requests/month)
-const MAPBOX_ACCESS_TOKEN = 'YOUR_MAPBOX_ACCESS_TOKEN'; // Replace with your token
+// OpenStreetMap Routing (OSRM) - Completely FREE, no API key needed!
+// Public demo server - for production, consider self-hosting
 
 export const getRoute = async (startLat, startLon, endLat, endLon) => {
   try {
-    const url = `https://api.mapbox.com/directions/v5/mapbox/walking/${startLon},${startLat};${endLon},${endLat}?geometries=geojson&access_token=${MAPBOX_ACCESS_TOKEN}`;
+    // Using OSRM demo server (free, no registration required)
+    const url = `https://router.project-osrm.org/route/v1/foot/${startLon},${startLat};${endLon},${endLat}?overview=full&geometries=geojson`;
     
     const response = await fetch(url);
     const data = await response.json();
     
-    if (data.routes && data.routes.length > 0) {
+    if (data.code === 'Ok' && data.routes && data.routes.length > 0) {
       const route = data.routes[0];
       return {
         coordinates: route.geometry.coordinates.map(coord => ({

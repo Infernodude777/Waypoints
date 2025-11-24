@@ -1,4 +1,41 @@
 import * as Location from 'expo-location';
+import * as TaskManager from 'expo-task-manager';
+import { scheduleProximityNotification } from './notifications';
+import { loadWaypoints } from './storage';
+import { calculateDistance } from './geoUtils';
+
+const BACKGROUND_LOCATION_TASK = 'background-location-task';
+
+// Define background location task
+TaskManager.defineTask(BACKGROUND_LOCATION_TASK, async ({ data, error }) => {
+  if (error) {
+    console.error('Background location task error:', error);
+    return;
+  }
+  if (data) {
+    const { locations } = data;
+    const location = locations[0];
+    
+    if (location) {
+      // Check proximity to waypoints
+      const waypoints = await loadWaypoints();
+      
+      for (const waypoint of waypoints) {
+        const distance = calculateDistance(
+          location.coords.latitude,
+          location.coords.longitude,
+          waypoint.latitude,
+          waypoint.longitude
+        );
+        
+        // Notify if within 50 meters
+        if (distance <= 50) {
+          await scheduleProximityNotification(waypoint, distance);
+        }
+      }
+    }
+  }
+});
 
 // Request location permissions
 export const requestLocationPermissions = async () => {
@@ -13,13 +50,59 @@ export const requestLocationPermissions = async () => {
     const { status: backgroundStatus } = await Location.requestBackgroundPermissionsAsync();
     
     if (backgroundStatus !== 'granted') {
-      console.log('Background location permission denied');
+      console.log('Background location permission denied (proximity alerts disabled)');
+      // Still return true as foreground is granted
+      return true;
     }
 
     return true;
   } catch (error) {
     console.error('Error requesting location permissions:', error);
     return false;
+  }
+};
+
+// Start background location tracking
+export const startBackgroundLocation = async () => {
+  try {
+    const { status } = await Location.requestBackgroundPermissionsAsync();
+    
+    if (status !== 'granted') {
+      console.log('Background location permission not granted');
+      return false;
+    }
+
+    await Location.startLocationUpdatesAsync(BACKGROUND_LOCATION_TASK, {
+      accuracy: Location.Accuracy.Balanced,
+      timeInterval: 30000, // Update every 30 seconds
+      distanceInterval: 10, // Or when moved 10 meters
+      showsBackgroundLocationIndicator: true,
+      foregroundService: {
+        notificationTitle: 'Waypoints',
+        notificationBody: 'Tracking your location for proximity alerts',
+        notificationColor: '#3b82f6',
+      },
+    });
+
+    console.log('Background location started');
+    return true;
+  } catch (error) {
+    console.error('Error starting background location:', error);
+    return false;
+  }
+};
+
+// Stop background location tracking
+export const stopBackgroundLocation = async () => {
+  try {
+    const hasStarted = await Location.hasStartedLocationUpdatesAsync(BACKGROUND_LOCATION_TASK);
+    
+    if (hasStarted) {
+      await Location.stopLocationUpdatesAsync(BACKGROUND_LOCATION_TASK);
+      console.log('Background location stopped');
+    }
+  } catch (error) {
+    console.error('Error stopping background location:', error);
   }
 };
 

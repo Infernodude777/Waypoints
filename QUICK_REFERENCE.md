@@ -85,11 +85,9 @@ npx expo start -c
 "apiKey": "YOUR_GOOGLE_MAPS_API_KEY"
 ```
 
-### Mapbox Token:
-**File**: `utils/mapUtils.js` (line 2)
-```javascript
-const MAPBOX_ACCESS_TOKEN = 'YOUR_MAPBOX_ACCESS_TOKEN';
-```
+### OpenStreetMap Routing:
+**No API key needed!** Uses free OSRM service.
+Routing works out of the box with no configuration.
 
 ---
 

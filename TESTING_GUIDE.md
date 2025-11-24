@@ -93,7 +93,7 @@ While testing, you can make changes to the code:
 - **Note**: Google Maps API key is not configured yet
 - **Fix**: The map will show once you add a Google Maps API key (see below)
 
-## 🔑 Step 6: Configure API Keys (Optional but Recommended)
+## 🔑 Step 6: Configure API Keys (Optional)
 
 ### Get Google Maps API Key (for better maps):
 1. Go to [Google Cloud Console](https://console.cloud.google.com/)
@@ -105,13 +105,7 @@ While testing, you can make changes to the code:
 7. Replace `YOUR_GOOGLE_MAPS_API_KEY` on line 42 with your actual key
 8. Save and the app will reload
 
-### Get Mapbox Token (for routing):
-1. Go to [Mapbox Account](https://account.mapbox.com/)
-2. Sign up for free account
-3. Copy your default public token (starts with `pk.`)
-4. Open `utils/mapUtils.js`
-5. Replace `YOUR_MAPBOX_ACCESS_TOKEN` on line 2
-6. Save the file
+**Note:** Routing uses OpenStreetMap (OSRM) which is **completely free** and requires **no API key or credit card**!
 
 ## 🌐 GitHub Setup
 

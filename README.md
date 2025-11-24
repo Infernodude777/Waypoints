@@ -1,6 +1,8 @@
 # 🌍 Waypoints - Cross-Platform GPS Navigation & AR Beacon App
 
-A complete React Native + Expo mobile app for iOS and Android with GPS navigation, AR waypoint beacons, Mapbox routing, and indoor map support.
+A complete React Native + Expo mobile app for iOS and Android with GPS navigation, AR waypoint beacons, OpenStreetMap routing, and indoor map support.
+
+> **🆕 UPDATED:** Now using FREE OpenStreetMap routing (no credit card needed!), Camera-based AR (works in Expo Go!), and background location tracking!
 
 ---
 

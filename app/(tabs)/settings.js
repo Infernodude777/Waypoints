@@ -167,6 +167,39 @@ export default function SettingsScreen() {
         </View>
       </View>
 
+      {/* Background Location */}
+      <View style={styles.section}>
+        <View style={styles.setting}>
+          <View style={styles.settingInfo}>
+            <Text style={styles.settingTitle}>Background Location</Text>
+            <Text style={styles.settingDescription}>
+              Track location when app is closed (for proximity alerts)
+            </Text>
+          </View>
+          <Switch
+            value={settings.backgroundLocationEnabled || false}
+            onValueChange={async (value) => {
+              if (value) {
+                const { startBackgroundLocation } = require('../../utils/location');
+                const started = await startBackgroundLocation();
+                if (started) {
+                  updateSetting('backgroundLocationEnabled', true);
+                  Alert.alert('Enabled', 'Background location tracking started');
+                } else {
+                  Alert.alert('Permission Required', 'Please grant background location permission in settings');
+                }
+              } else {
+                const { stopBackgroundLocation } = require('../../utils/location');
+                await stopBackgroundLocation();
+                updateSetting('backgroundLocationEnabled', false);
+              }
+            }}
+            trackColor={{ false: '#334155', true: '#3b82f6' }}
+            thumbColor="#fff"
+          />
+        </View>
+      </View>
+
       {/* Proximity Radius */}
       {settings.notificationsEnabled && (
         <View style={styles.section}>
